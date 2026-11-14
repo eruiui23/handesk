@@ -3,20 +3,20 @@
 namespace Tests\Unit;
 
 use App\Repositories\TicketsRepository;
-use App\Team;
 use App\Ticket;
 use App\User;
 use Carbon\Carbon;
+use Tests\Concerns\CreatesUsers;
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class TicketsRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase, CreatesUsers;
 
     /** @test */
     public function can_get_all_tickets_for_admin(){
-        $this->actingAs(factory(User::class)->states('admin')->create());
+        $this->actingAsAdmin();
         factory(Ticket::class, 2)->create();
         factory(Ticket::class)->states('closed')->create();
 
@@ -25,12 +25,9 @@ class TicketsRepositoryTest extends TestCase
 
     /** @test */
     public function can_get_all_tickets_for_non_admin(){
-        $user = factory(User::class)->create();
-        $team = factory(Team::class)->create();
-        $team->memberships()->create(['user_id' => $user->id]);
+        [$user, $team] = $this->actingAsTeamMember();
         factory(Ticket::class)->create(['team_id' => $team->id]);
         factory(Ticket::class)->create();
-        $this->actingAs($user);
 
         $this->assertCount(1, (new TicketsRepository)->all()->get());
     }
@@ -48,30 +45,26 @@ class TicketsRepositoryTest extends TestCase
 
     /** @test */
     public function can_get_unassigned_tickets_for_admin(){
-        $user = factory(User::class)->states('admin')->create();
+        $user = $this->actingAsAdmin();
         factory(Ticket::class)->create(['user_id' => $user->id]);
         factory(Ticket::class, 2)->create();
-        $this->actingAs($user);
 
         $this->assertCount(2, (new TicketsRepository)->unassigned()->get());
     }
 
     /** @test */
     public function can_get_unassigned_tickets_for_non_admin(){
-        $user = factory(User::class)->create();
-        $team = factory(Team::class)->create();
-        $team->memberships()->create(['user_id' => $user->id]);
+        [$user, $team] = $this->actingAsTeamMember();
         factory(Ticket::class)->create(['team_id' => $team->id]);
         factory(Ticket::class)->create(['team_id' => $team->id, 'user_id' => $user->id]);
         factory(Ticket::class)->create();
-        $this->actingAs($user);
 
         $this->assertCount(1, (new TicketsRepository)->unassigned()->get());
     }
 
     /** @test */
     public function can_get_archived_tickets(){
-        $this->actingAs(factory(User::class)->states('admin')->create());
+        $this->actingAsAdmin();
         factory(Ticket::class)->create();
         factory(Ticket::class)->create(['status' => Ticket::STATUS_SOLVED]);
         factory(Ticket::class, 2)->states('closed')->create();
@@ -82,7 +75,7 @@ class TicketsRepositoryTest extends TestCase
 
     /** @test */
     public function can_get_recently_updated_tickets(){
-        $this->actingAs(factory(User::class)->states('admin')->create());
+        $this->actingAsAdmin();
         factory(Ticket::class)->create();
         factory(Ticket::class)->create(['updated_at' => Carbon::parse('-3 days')]);
 
