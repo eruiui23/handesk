@@ -17,7 +17,7 @@ class ApiAuth
      */
     public function handle($request, Closure $next)
     {
-        if (request()->header('token') != config('handesk.api_token')) {
+        if (! hash_equals((string) config('handesk.api_token'), (string) $request->header('token'))) {
             return response()->json(['error' => 'Unauthorized'], Response::HTTP_FORBIDDEN);
         }
 
