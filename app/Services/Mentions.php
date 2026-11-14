@@ -39,10 +39,6 @@ class Mentions
         $mentions = array_map(function ($mention) {
             return str_replace('_', ' ', $mention);
         }, $mentions);
-        //return User::whereIn('name', $mentions)->get();
-        $query = User::whereRaw('lower(name) in ?', str_replace(']', ')', str_replace('[', '(', json_encode($mentions))));
-//        dd($query->toSql(), $query->getBindings());
-//        return $query->get();
         return User::whereIn('name', $mentions)->get();
     }
 }

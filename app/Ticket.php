@@ -191,10 +191,8 @@ class Ticket extends BaseModelWithUuid
         if (! $body) {
             return null;
         }
-        //if( ! $this->user && $user) { $this->user()->associate($user)->save(); }  //We don't want the notes to automatically assign the user
-        else {
-            $this->touch();
-        }
+        // Notes don't auto-assign the ticket to their author.
+        $this->touch();
 
         return $this->comments()->create([
             'body'       => $body,

@@ -22,7 +22,6 @@ class ApiController extends Controller
         try {
             return parent::callAction($method, $parameters);
         } catch (\Exception $e) {
-//            dd("Api exception debug message", $e->getMessage());
             return $this->respondError($e->getMessage().' in '.$e->getFile().':'.$e->getLine());
         }
     }

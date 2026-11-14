@@ -11,7 +11,6 @@ class BaseTicketSlackMessage extends SlackMessage
     {
         $this->from('Revo Handesk')
              ->image('https://s3-us-west-2.amazonaws.com/slack-files2/avatars/2016-10-05/87744084501_d5ba60de0b67800dbdae_48.png');
-        //->to("@jordipuigdellivol");
 
         $this->overrideToIfChannelOrUser($notifable);
 

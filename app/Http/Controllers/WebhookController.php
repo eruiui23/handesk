@@ -26,7 +26,6 @@ class WebhookController extends Controller
             $newStatus       = $payload->issue->state;
             $comment         = $payload->comment->content->raw;
             $userDisplayName = $payload->comment->user->display_name ?? 'Unknown';
-//            dd($issueId, $repository, $newStatus, $comment);
         }
 
         $result = $this->findAndUpdateIdeas($issueId, $repository, $newStatus, "{$comment} (by {$userDisplayName})");

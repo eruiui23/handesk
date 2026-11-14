@@ -23,7 +23,6 @@ class LeadAssigned extends Notification implements ShouldQueue
         if (isset($notifiable->settings) && $notifiable->settings->lead_assigned_notification == false) {
             return [];
         }
-        //return ( method_exists($notifiable, 'routeNotificationForSlack' ) && $notifiable->routeNotificationForSlack() != null) ? ['slack'] : ['mail'];
         return ['mail'];
     }
 

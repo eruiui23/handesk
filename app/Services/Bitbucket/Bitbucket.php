@@ -62,7 +62,6 @@ class Bitbucket implements IssueCreator
     public function parseResponse($response)
     {
         $response = json_decode($response->getContent());
-//        dd($response);
         if (isset($response->type) && $response->type == 'error') {
             throw new IssueTrackerException($response->error->message.':'.collect($response->error->fields)->map(function ($value, $key) {
                 return $key.' => '.$value;
@@ -74,7 +73,6 @@ class Bitbucket implements IssueCreator
 
     private function setAuth($class)
     {
-        //$issue->setCredentials($this->auth);
         $class->getClient()->setApiVersion('2.0')->addListener(
             new OAuth2Listener(static::$oauthParameters ?? [
                     'client_id'         => config('services.bitbucket.oauth.key'),
