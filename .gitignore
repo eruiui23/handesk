@@ -12,3 +12,5 @@ yarn-error.log
 .env
 /schemaspy-output
 /.phpunit.result.cache
+_ide_helper.php
+.phpstorm.meta.php
