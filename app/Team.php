@@ -35,7 +35,7 @@ class Team extends BaseModelWithUuid
 
     public function openTickets()
     {
-        return $this->tickets()->where('status', '<', Ticket::STATUS_SOLVED);
+        return $this->tickets()->open();
     }
 
     public function solvedTickets()

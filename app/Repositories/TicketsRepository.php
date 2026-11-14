@@ -10,7 +10,7 @@ class TicketsRepository
     public function escalated()
     {
         if (auth()->user()->assistant) {
-            return Ticket::whereLevel(Ticket::LEVEL_ESCALATED)->where('status', '<', Ticket::STATUS_SOLVED);
+            return Ticket::escalated()->open();
         }
 
         return Ticket::whereRaw('0 = 1'); // only assistants see escalated tickets
@@ -18,25 +18,25 @@ class TicketsRepository
 
     public function assignedToMe()
     {
-        return auth()->user()->tickets()->where('status', '<', Ticket::STATUS_SOLVED);
+        return auth()->user()->tickets()->open();
     }
 
     public function unassigned()
     {
         if (auth()->user()->admin) {
-            return Ticket::whereNull('user_id')->where('status', '<', Ticket::STATUS_SOLVED);
+            return Ticket::whereNull('user_id')->open();
         }
 
-        return auth()->user()->teamsTickets()->whereRaw('tickets.user_id is NULL')->where('status', '<', Ticket::STATUS_SOLVED);
+        return auth()->user()->teamsTickets()->whereRaw('tickets.user_id is NULL')->open();
     }
 
     public function all()
     {
         if (auth()->user()->admin) {
-            return Ticket::where('status', '<', Ticket::STATUS_SOLVED);
+            return Ticket::open();
         }
 
-        return auth()->user()->teamsTickets()->where('status', '<', Ticket::STATUS_SOLVED);
+        return auth()->user()->teamsTickets()->open();
     }
 
     public function recentlyUpdated()

@@ -276,6 +276,11 @@ class Ticket extends BaseModelWithUuid
         return $query->where('status', '<', self::STATUS_SOLVED);
     }
 
+    public function scopeEscalated($query)
+    {
+        return $query->where('level', self::LEVEL_ESCALATED);
+    }
+
     public function scopeSolved($query)
     {
         return $query->where('status', '>=', self::STATUS_SOLVED);
