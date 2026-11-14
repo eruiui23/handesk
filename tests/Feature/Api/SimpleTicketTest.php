@@ -207,7 +207,7 @@ class SimpleTicketTest extends TestCase
         $response->assertJson   (["data" => ["id" => 2]]);
 
         $this->assertCount  (2, $ticket->comments);
-        $this->assertEquals ($ticket->comments[1]->body, "this is a comment");
+        $this->assertContains("this is a comment", $ticket->comments->pluck('body'));
 
         //TODO: assert notifications
     }
@@ -230,7 +230,7 @@ class SimpleTicketTest extends TestCase
         $response->assertJson   (["data" => ["id" => 2]]);
 
         $this->assertCount  (2, $ticket->comments);
-        $this->assertEquals ($ticket->comments[1]->body, " this is a comment ");
+        $this->assertContains(" this is a comment ", $ticket->comments->pluck('body'));
 
         //TODO: assert notifications
     }

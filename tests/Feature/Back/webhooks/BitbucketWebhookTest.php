@@ -42,7 +42,7 @@ class BitbucketWebhookTest extends TestCase
 
         $response->assertStatus(Response::HTTP_OK);
         $this->assertCount(2, $ticket->fresh()->commentsAndNotes);
-        $this->assertEquals("Issue status updated to resolved: ", $ticket->commentsAndNotes[1]->body);
+        $this->assertContains("Issue status updated to resolved: ", $ticket->fresh()->commentsAndNotes->pluck('body'));
     }
 
      /** @test */

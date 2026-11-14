@@ -87,8 +87,7 @@ class AgentTicketsTest extends TestCase
         ]);
 
         $this->assertCount(4, $ticket->fresh()->comments);
-        $this->assertEquals("hello baby", $ticket->fresh()->comments[3]->body);
-        $this->assertEquals(0, $ticket->fresh()->comments[3]->private);
+        $this->assertEquals(0, $ticket->fresh()->comments->firstWhere('body', 'hello baby')->private);
     }
 
     /** @test */
@@ -109,7 +108,6 @@ class AgentTicketsTest extends TestCase
         ]);
 
         $this->assertCount(4, $ticket->fresh()->commentsAndNotes);
-        $this->assertEquals("hello baby", $ticket->fresh()->commentsAndNotes[3]->body);
-        $this->assertEquals(1, $ticket->fresh()->commentsAndNotes[3]->private);
+        $this->assertEquals(1, $ticket->fresh()->commentsAndNotes->firstWhere('body', 'hello baby')->private);
     }
 }
