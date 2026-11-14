@@ -5,6 +5,8 @@ namespace App;
 use App\Authenticatable\Admin;
 use App\Notifications\IdeaCreated;
 use App\Services\IssueCreator;
+use App\Services\TicketLanguageDetector;
+use Illuminate\Support\Facades\App;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Idea extends BaseModel
@@ -28,6 +30,20 @@ class Idea extends BaseModel
         self::STATUS_MERGED   => 'merged',
         self::STATUS_DECLINED => 'declined',
     ];
+
+    public static function createFromTicket(Ticket $ticket, $user)
+    {
+        $idea = static::create([
+            'requester_id' => $ticket->requester_id,
+            'title'        => $ticket->title,
+            'body'         => $ticket->body,
+        ])->attachTags(['ticket']);
+        TicketEvent::make($ticket, "Idea created #{$idea->id}", $user);
+        App::setLocale((new TicketLanguageDetector($ticket))->detect());
+        $ticket->addComment($user, __('idea.fromTicket'), Ticket::STATUS_SOLVED);
+
+        return $idea;
+    }
 
     public static function createAndNotify($requester, $title, $body, $repository, $tags)
     {

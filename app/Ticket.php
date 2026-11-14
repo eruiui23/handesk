@@ -10,10 +10,8 @@ use App\Notifications\RateTicket;
 use App\Notifications\TicketAssigned;
 use App\Notifications\TicketCreated;
 use App\Notifications\TicketEscalated;
-use App\Services\TicketLanguageDetector;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 
 class Ticket extends BaseModelWithUuid
@@ -333,20 +331,6 @@ class Ticket extends BaseModelWithUuid
     public function issue()
     {
         return new TicketIssue($this);
-    }
-
-    public function createIdea($user)
-    {
-        $idea = Idea::create([
-            'requester_id' => $this->requester_id,
-            'title'        => $this->title,
-            'body'         => $this->body,
-        ])->attachTags(['ticket']);
-        TicketEvent::make($this, "Idea created #{$idea->id}", $user);
-        App::setLocale((new TicketLanguageDetector($this))->detect());
-        $this->addComment($user, __('idea.fromTicket'), self::STATUS_SOLVED);
-
-        return $idea;
     }
 
     public function getIdeaId()

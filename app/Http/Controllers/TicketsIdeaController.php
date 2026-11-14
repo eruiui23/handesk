@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Idea;
 use App\Ticket;
 
 class TicketsIdeaController extends Controller
@@ -10,7 +11,7 @@ class TicketsIdeaController extends Controller
     {
         $this->authorize('create-idea', $ticket);
         $this->validateItIsNotAnIdeaYet($ticket);
-        $idea = $ticket->createIdea(auth()->user());
+        $idea = Idea::createFromTicket($ticket, auth()->user());
 
         return redirect()->route('ideas.show', $idea);
     }
