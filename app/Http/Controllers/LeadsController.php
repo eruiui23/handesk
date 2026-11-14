@@ -24,6 +24,8 @@ class LeadsController extends Controller
 
     public function update(Lead $lead)
     {
+        $this->authorize('update', $lead);
+
         $lead->update(request()->all());
 
         return redirect()->route('leads.index');

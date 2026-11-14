@@ -28,6 +28,11 @@ class LeadPolicy
             $user->teamsLeads()->pluck('id')->contains($lead->id);
     }
 
+    public function update(User $user, Lead $lead)
+    {
+        return $this->view($user, $lead);
+    }
+
     public function assignToTeam(User $user, Lead $lead)
     {
         return false;
