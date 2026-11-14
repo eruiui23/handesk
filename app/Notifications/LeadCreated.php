@@ -2,15 +2,11 @@
 
 namespace App\Notifications;
 
-use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 
-class LeadCreated extends Notification implements ShouldQueue
+class LeadCreated extends BaseNotification implements ShouldQueue
 {
-    use Queueable;
-
     public $lead;
 
     public function __construct($lead)

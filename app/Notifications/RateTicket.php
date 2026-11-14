@@ -2,13 +2,10 @@
 
 namespace App\Notifications;
 
-use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 
-class RateTicket extends Notification
+class RateTicket extends BaseNotification
 {
-    use Queueable;
     public $ticket;
 
     public function __construct($ticket)

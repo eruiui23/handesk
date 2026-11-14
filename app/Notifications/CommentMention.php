@@ -4,15 +4,11 @@ namespace App\Notifications;
 
 use App\Requester;
 use App\User;
-use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 
-class CommentMention extends Notification implements ShouldQueue
+class CommentMention extends BaseNotification implements ShouldQueue
 {
-    use Queueable;
-
     public $ticket;
     public $comment;
 

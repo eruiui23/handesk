@@ -2,15 +2,11 @@
 
 namespace App\Notifications;
 
-use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 
-class TicketEscalated extends Notification implements ShouldQueue
+class TicketEscalated extends BaseNotification implements ShouldQueue
 {
-    use Queueable;
-
     public $ticket;
 
     public function __construct($ticket)
