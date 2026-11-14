@@ -1,4 +1,3 @@
-version: '2'
 services:
   nginx:
       build: nginx/.
@@ -8,6 +7,10 @@ services:
           - ./:/var/www/html/handesk/
           - nginx:/etc/letsencrypt
       env_file: .env.nginx
+      environment:
+        APP_ENV: ${APP_ENV:-local}
+      depends_on:
+        - php-fpm
       networks:
         - handesk-network
 
@@ -18,15 +21,49 @@ services:
       env_file: .env
       environment:
          XDEBUG_HOST: ${XDEBUG_HOST}
+      depends_on:
+        - mysql
       networks:
         - handesk-network
 
   mysql:
-    image: mysql:5.7.13
+    image: mysql:5.7.44
     container_name: handesk-mysql
     volumes:
       - mysql:/var/lib/mysql
     env_file: .env
+    networks:
+      - handesk-network
+
+  schemaspy:
+    image: schemaspy/schemaspy:7.0.2
+    profiles:
+      - tools
+    command:
+      - -t
+      - mysql
+      - -host
+      - mysql
+      - -port
+      - ${DB_PORT:-3306}
+      - -db
+      - ${DB_DATABASE}
+      - -s
+      - ${DB_DATABASE}
+      - -u
+      - ${DB_USERNAME}
+      - -p
+      - ${DB_PASSWORD}
+      - -hq
+      - -meta
+      - /schemaspy.meta.xml
+      - -desc
+      - Handesk data model
+    volumes:
+      - ./schemaspy-output:/output
+      - ./schemaspy.meta.xml:/schemaspy.meta.xml:ro
+    depends_on:
+      - mysql
     networks:
       - handesk-network
 

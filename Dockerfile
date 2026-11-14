@@ -1,28 +1,32 @@
-FROM php:7.2.0-fpm
-MAINTAINER Mofesola Babalola <me@mofesola.com>
+FROM php:8.2-fpm-bookworm
 
-RUN apt update && apt install -y wget gnupg
-RUN wget -O- https://download.newrelic.com/548C16BF.gpg | apt-key add -
-RUN echo "deb http://apt.newrelic.com/debian/ newrelic non-free" >> /etc/apt/sources.list.d/newrelic.list
+ENV COMPOSER_ALLOW_SUPERUSER=1
 
-RUN apt update && apt install -y git \
-                                 zip \
-                                 gettext \
-                                 newrelic-php5 \
-                                 libxml2-dev \
-                                 libc-client-dev \
-                                 libkrb5-dev \
-                                 openssl \
-                                 netcat
+RUN apt-get update && apt-get install -y \
+    git \
+    zip \
+    unzip \
+    gettext \
+    libxml2-dev \
+    libc-client2007e-dev \
+    libkrb5-dev \
+    libssl-dev \
+    libonig-dev \
+    netcat-openbsd \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl \
-        && docker-php-ext-install pdo pdo_mysql soap mbstring tokenizer xml imap
+RUN docker-php-ext-configure imap \
+        --with-kerberos \
+        --with-imap-ssl \
+    && docker-php-ext-install -j$(nproc) \
+        pdo \
+        pdo_mysql \
+        soap \
+        mbstring \
+        xml \
+        imap
 
-RUN pecl install xdebug-2.9.0
-
-RUN newrelic-install install
-COPY scripts/newrelic.ini /usr/local/etc/php/conf.d/
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /var/www/html/handesk
 
@@ -33,4 +37,4 @@ RUN chmod +x /start.sh
 
 EXPOSE 9000
 
-ENTRYPOINT /start.sh
+ENTRYPOINT ["/start.sh"]

@@ -1,11 +1,21 @@
 
 ```shell
-./run-local up --build
+docker compose up --build
 
 # To run in the background, run this:
-./run-local up --build -d
+docker compose up --build -d
 ```
 > You can use the `.env.docker`
+
+## Database schema documentation
+
+With the database running, generate a SchemaSpy report with:
+
+```shell
+docker compose --profile tools run --rm schemaspy
+```
+
+Open `schemaspy-output/index.html` to browse the generated data model. `schemaspy.meta.xml` supplies the logical Eloquent relationships that are not enforced as database foreign keys.
 
 ## Using xdebug for local development
 These guidelines are for PHPSTORM
@@ -14,7 +24,7 @@ These guidelines are for PHPSTORM
 * Create a new server and map the path on your host machine to the exact path on your docker container e.g /Library/WebServer/Documents/handesk -> /var/www/html/handesk
 * Go to RUN/Edit Configurations... within the IDE and click on the `+` icon to create a new config. Choose PHP Remote Debug
 * Use the docker-server you created in step three and input `PHPSTORM` as the IDE KEY.
-* Startup the containers using `./run-local up --build` and start listening for connections
+* Startup the containers using `docker compose up --build` and start listening for connections
 
 ## SSL Setup in production
 * Edit the `.env.nginx` file to contain the domain that points to your server and application. Edit the email variable also

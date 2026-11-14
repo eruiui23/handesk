@@ -31,6 +31,8 @@ class User extends Authenticatable
      */
     public static function boot()
     {
+        parent::boot();
+
         self::creating(function (self $model) {
             // Generate a value for the UUID column, as defined in uuidColumn( ),
             // just before a new instance is saved to the database.

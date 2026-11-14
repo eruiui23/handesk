@@ -15,13 +15,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        User::create([
-            'name'     => 'Admin',
-            'email'    => 'admin@handesk.io',
-            'password' => bcrypt('admin'),
-            'admin'    => true,
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@handesk.io'],
+            [
+                'name'     => 'Admin',
+                'password' => bcrypt('admin'),
+                'admin'    => true,
+            ]
+        );
 
-        Settings::create();
+        Settings::firstOrCreate([]);
     }
 }

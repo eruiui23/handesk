@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-certbot --nginx --agree-tos --email ${EMAIL} --noninteractive --redirect --expand --domains ${DOMAINS} & > /dev/stout &
 
-#write out current crontab
-crontab -l > mycron
-#echo new cron into cron file
-echo '43 6 * * * certbot renew --post-hook "nginx -s reload"' >> mycron
-#install new cron file
-crontab mycron
-rm mycron
+set -e
 
-nginx -g "daemon off;"
+if [ "${APP_ENV:-production}" != "local" ]; then
+    certbot --nginx --agree-tos --email "${EMAIL}" --noninteractive --redirect --expand --domains "${DOMAINS}" > /dev/stdout 2>&1 &
+    crontab -l > mycron 2>/dev/null || true
+    echo '43 6 * * * certbot renew --post-hook "nginx -s reload"' >> mycron
+    crontab mycron
+    rm mycron
+fi
+
+exec nginx -g "daemon off;"

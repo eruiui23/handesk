@@ -75,7 +75,5 @@ Route::group(['middleware' => ['auth', 'userLocale']], function () {
 
     Route::get('reports', 'ReportsController@index')->name('reports.index');
     Route::get('analytics', 'ReportsController@analytics')->name('reports.analytics');
-    Route::get('teamsdelete/{$data}', 'TeamController@delete')->name('teams.delete');
 
-    
 });
