@@ -10,14 +10,14 @@ class UpdateIssueWithTicketStatus
 {
     public function handle(TicketStatusUpdated $event)
     {
-        $issueId = $event->ticket->getIssueId();
+        $issueId = $event->ticket->issue()->id();
         if (! $issueId) {
             return;
         }
         if ($event->ticket->status < Ticket::STATUS_SOLVED) {
             return;
         }
-        $note = $event->ticket->findIssueNote();
+        $note = $event->ticket->issue()->note();
 
         $start      = strpos($note->body, '.org');
         $end        = strpos($note->body, '/issues');

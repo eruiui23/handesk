@@ -10,7 +10,6 @@ use App\Notifications\RateTicket;
 use App\Notifications\TicketAssigned;
 use App\Notifications\TicketCreated;
 use App\Notifications\TicketEscalated;
-use App\Services\IssueCreator;
 use App\Services\TicketLanguageDetector;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -331,52 +330,9 @@ class Ticket extends BaseModelWithUuid
         return $this->requester->name;
     }
 
-    //========================================================
-    // ISSUE
-    //========================================================
-    public function createIssue(IssueCreator $issueCreator, $repository, $user)
+    public function issue()
     {
-        $repo  = explode('/', $repository);
-        $issue = $issueCreator->createIssue(
-            $repo[0],
-            $repo[1],
-            $this->subject ?? $this->title,
-            'Issue from ticket: '.route('tickets.show', $this)."   \n\r".($this->summary ?? $this->body)
-        );
-        $issueUrl = "https://bitbucket.org/{$repository}/issues/{$issue->id}";
-        $this->addNote($user, "Issue created {$issueUrl} with id #{$issue->id}");
-        TicketEvent::make($this, "Issue created #{$issue->id} at {$repository}", $user);
-
-        return $issue;
-    }
-
-    public function findIssueNote()
-    {
-        return $this->commentsAndNotes->first(function ($comment) {
-            return Str::startsWith($comment->body, 'Issue created');
-        });
-    }
-
-    public function getIssueId()
-    {
-        $issueNote = $this->findIssueNote();
-        if (! $issueNote) {
-            return null;
-        }
-
-        return substr($issueNote->body, strpos($issueNote->body, '#') + 1);
-    }
-
-    public function issueUrl()
-    {
-        $issueNote = $this->findIssueNote();
-        if (! $issueNote) {
-            return null;
-        }
-        $start  = strpos($issueNote->body, 'https://');
-        $end    = strpos($issueNote->body, 'with id');
-
-        return substr($issueNote->body, $start, $end - $start);
+        return new TicketIssue($this);
     }
 
     public function createIdea($user)

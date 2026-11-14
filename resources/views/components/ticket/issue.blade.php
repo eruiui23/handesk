@@ -1,8 +1,8 @@
 @if( config('issues.driver') && count( config('issues.repositories')) > 0)
     @if(auth()->user()->assistant || auth()->user()->admin)
-        @if($ticket->getIssueId())
+        @if($ticket->issue()->id())
             <div class="float-right mt-1 mr4 ml-3">
-                <a class="button fs2 secondary" href="{{$ticket->issueUrl()}}" target="_blank"> @icon(bug) {{ __('ticket.seeIssue') }}</a>
+                <a class="button fs2 secondary" href="{{$ticket->issue()->url()}}" target="_blank"> @icon(bug) {{ __('ticket.seeIssue') }}</a>
             </div>
         @else
             @if($ticket->subject && $ticket->summary)

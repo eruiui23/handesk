@@ -1,5 +1,5 @@
     @if($ticket->status == App\Ticket::STATUS_SOLVED)
-        @if($ticket->getIssueId())
+        @if($ticket->issue()->id())
             <div class="float-right" style="margin-top:-20px; margin-right:60px;">
                 @include('components.ticket.issue')
             </div>

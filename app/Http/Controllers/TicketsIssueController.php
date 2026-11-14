@@ -12,7 +12,7 @@ class TicketsIssueController extends Controller
         $this->authorize('create-issue', $ticket);
         $this->validateSubjectAndSummary($ticket);
         $this->validateIssueNotAlreadyCreated($ticket);
-        $ticket->createIssue($issueCreator, request('repository'), auth()->user());
+        $ticket->issue()->create($issueCreator, request('repository'), auth()->user());
 
         return back();
     }
@@ -26,7 +26,7 @@ class TicketsIssueController extends Controller
 
     private function validateIssueNotAlreadyCreated($ticket)
     {
-        if ($ticket->getIssueId()) {
+        if ($ticket->issue()->id()) {
             throw new \Exception('Issue already created');
         }
     }
