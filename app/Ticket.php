@@ -37,6 +37,23 @@ class Ticket extends BaseModelWithUuid
     const LEVEL_NORMAL    = 0;
     const LEVEL_ESCALATED = 1;
 
+    const STATUS_NAMES = [
+        self::STATUS_NEW     => 'new',
+        self::STATUS_OPEN    => 'open',
+        self::STATUS_PENDING => 'pending',
+        self::STATUS_SOLVED  => 'solved',
+        self::STATUS_CLOSED  => 'closed',
+        self::STATUS_MERGED  => 'merged',
+        self::STATUS_SPAM    => 'spam',
+    ];
+
+    const PRIORITY_NAMES = [
+        self::PRIORITY_LOW     => 'low',
+        self::PRIORITY_NORMAL  => 'normal',
+        self::PRIORITY_HIGH    => 'high',
+        self::PRIORITY_BLOCKER => 'blocker',
+    ];
+
     public static function createAndNotify($requester, $title, $body, $tags)
     {
         $requester = Requester::findOrCreate($requester['name'] ?? 'Unknown', $requester['email'] ?? null);
@@ -271,15 +288,7 @@ class Ticket extends BaseModelWithUuid
 
     public static function statusNameFor($status)
     {
-        switch ($status) {
-            case static::STATUS_NEW: return 'new';
-            case static::STATUS_OPEN: return 'open';
-            case static::STATUS_PENDING: return 'pending';
-            case static::STATUS_SOLVED: return 'solved';
-            case static::STATUS_CLOSED: return 'closed';
-            case static::STATUS_MERGED: return 'merged';
-            case static::STATUS_SPAM: return 'spam';
-        }
+        return static::STATUS_NAMES[$status] ?? null;
     }
 
     public function statusName()
@@ -289,12 +298,7 @@ class Ticket extends BaseModelWithUuid
 
     public static function priorityNameFor($priority)
     {
-        switch ($priority) {
-            case static::PRIORITY_LOW: return 'low';
-            case static::PRIORITY_NORMAL: return 'normal';
-            case static::PRIORITY_HIGH: return 'high';
-            case static::PRIORITY_BLOCKER: return 'blocker';
-        }
+        return static::PRIORITY_NAMES[$priority] ?? null;
     }
 
     public function priorityName()

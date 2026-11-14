@@ -13,9 +13,9 @@ class TicketsController extends ApiController
     public function index()
     {
         $requester = Requester::whereName(request('requester'))->orWhere('email', '=', request('requester'))->firstOrFail();
-        if (request('status') == 'solved') {
+        if (request('status') == Ticket::STATUS_NAMES[Ticket::STATUS_SOLVED]) {
             $tickets = $requester->solvedTickets;
-        } elseif (request('status') == 'closed') {
+        } elseif (request('status') == Ticket::STATUS_NAMES[Ticket::STATUS_CLOSED]) {
             $tickets = $requester->closedTickets;
         } else {
             $tickets = $requester->openTickets;

@@ -19,6 +19,16 @@ class Idea extends BaseModel
     const STATUS_DECLINED = 6;
     const STATUS_MERGED   = 7;
 
+    const STATUS_NAMES = [
+        self::STATUS_NEW      => 'new',
+        self::STATUS_OPEN     => 'open',
+        self::STATUS_ACCEPTED => 'accepted',
+        self::STATUS_RESOLVED => 'solved',
+        self::STATUS_CLOSED   => 'closed',
+        self::STATUS_MERGED   => 'merged',
+        self::STATUS_DECLINED => 'declined',
+    ];
+
     public static function createAndNotify($requester, $title, $body, $repository, $tags)
     {
         $requester = Requester::findOrCreate($requester['name'] ?? 'Unknown', $requester['email'] ?? null);
@@ -82,15 +92,7 @@ class Idea extends BaseModel
 
     public function statusName()
     {
-        switch ($this->status) {
-            case static::STATUS_NEW: return 'new';
-            case static::STATUS_OPEN: return 'open';
-            case static::STATUS_ACCEPTED: return 'accepted';
-            case static::STATUS_RESOLVED: return 'solved';
-            case static::STATUS_CLOSED: return 'closed';
-            case static::STATUS_MERGED: return 'merged';
-            case static::STATUS_DECLINED: return 'declined';
-        }
+        return static::STATUS_NAMES[$this->status] ?? null;
     }
 
     public function repositoryName()
