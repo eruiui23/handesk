@@ -4,11 +4,11 @@ namespace App;
 
 class TicketEvent extends BaseModel
 {
-    public static function make($ticket, $description)
+    public static function make($ticket, $description, $user)
     {
         if ($ticket instanceof Ticket) {
             $ticket->events()->create([
-                'user_id' => auth()->user()->id ?? null,
+                'user_id' => $user->id ?? null,
                 'body'    => $description,
             ]);
         }

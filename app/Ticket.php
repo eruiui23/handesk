@@ -238,7 +238,7 @@ class Ticket extends BaseModelWithUuid
     public function updateStatus($status)
     {
         $this->update(['status' => $status, 'updated_at' => Carbon::now()]);
-        TicketEvent::make($this, 'Status updated: '.$this->statusName());
+        TicketEvent::make($this, 'Status updated: '.$this->statusName(), auth()->user());
         if ($status == Ticket::STATUS_SOLVED && ! $this->rating && config('handesk.sendRatingEmail')) {
             $this->requester->notify((new RateTicket($this))->delay(now()->addMinutes(60)));
         }
@@ -247,18 +247,18 @@ class Ticket extends BaseModelWithUuid
     public function updatePriority($priority)
     {
         $this->update(['priority' => $priority, 'updated_at' => Carbon::now()]);
-        TicketEvent::make($this, 'Priority updated: '.$this->priorityName());
+        TicketEvent::make($this, 'Priority updated: '.$this->priorityName(), auth()->user());
     }
 
     public function setLevel($level)
     {
         $this->update(['level' => $level]);
         if ($level == static::LEVEL_ESCALATED) {
-            TicketEvent::make($this, 'Escalated');
+            TicketEvent::make($this, 'Escalated', auth()->user());
 
             return Assistant::notifyAll(new TicketEscalated($this));
         }
-        TicketEvent::make($this, 'De-Escalated');
+        TicketEvent::make($this, 'De-Escalated', auth()->user());
     }
 
     public function isEscalated()
@@ -324,7 +324,7 @@ class Ticket extends BaseModelWithUuid
     //========================================================
     // ISSUE
     //========================================================
-    public function createIssue(IssueCreator $issueCreator, $repository)
+    public function createIssue(IssueCreator $issueCreator, $repository, $user)
     {
         $repo  = explode('/', $repository);
         $issue = $issueCreator->createIssue(
@@ -334,8 +334,8 @@ class Ticket extends BaseModelWithUuid
             'Issue from ticket: '.route('tickets.show', $this)."   \n\r".($this->summary ?? $this->body)
         );
         $issueUrl = "https://bitbucket.org/{$repository}/issues/{$issue->id}";
-        $this->addNote(auth()->user(), "Issue created {$issueUrl} with id #{$issue->id}");
-        TicketEvent::make($this, "Issue created #{$issue->id} at {$repository}");
+        $this->addNote($user, "Issue created {$issueUrl} with id #{$issue->id}");
+        TicketEvent::make($this, "Issue created #{$issue->id} at {$repository}", $user);
 
         return $issue;
     }
@@ -369,16 +369,16 @@ class Ticket extends BaseModelWithUuid
         return substr($issueNote->body, $start, $end - $start);
     }
 
-    public function createIdea()
+    public function createIdea($user)
     {
         $idea = Idea::create([
             'requester_id' => $this->requester_id,
             'title'        => $this->title,
             'body'         => $this->body,
         ])->attachTags(['ticket']);
-        TicketEvent::make($this, "Idea created #{$idea->id}");
+        TicketEvent::make($this, "Idea created #{$idea->id}", $user);
         App::setLocale((new TicketLanguageDetector($this))->detect());
-        $this->addComment(auth()->user(), __('idea.fromTicket'), self::STATUS_SOLVED);
+        $this->addComment($user, __('idea.fromTicket'), self::STATUS_SOLVED);
 
         return $idea;
     }

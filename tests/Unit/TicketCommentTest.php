@@ -6,6 +6,7 @@ use App\Events\TicketCommented;
 use App\Events\TicketStatusUpdated;
 use App\Filters\TicketFilters;
 use App\Ticket;
+use App\TicketEvent;
 use App\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
@@ -86,6 +87,17 @@ class TicketCommentTest extends TestCase
 
         $this->assertEquals($user->id, $ticket->events()->first()->user_id);
         $this->assertEquals('Priority updated: high', $ticket->events()->first()->body);
+    }
+
+    /** @test */
+    public function ticket_events_can_be_recorded_for_an_explicit_user_without_authentication()
+    {
+        $user   = factory(User::class)->create();
+        $ticket = factory(Ticket::class)->create();
+
+        TicketEvent::make($ticket, 'Imported', $user);
+
+        $this->assertEquals($user->id, $ticket->events()->first()->user_id);
     }
 
     /** @test */

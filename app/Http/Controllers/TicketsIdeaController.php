@@ -10,7 +10,7 @@ class TicketsIdeaController extends Controller
     {
         $this->authorize('create-idea', $ticket);
         $this->validateItIsNotAnIdeaYet($ticket);
-        $idea = $ticket->createIdea();
+        $idea = $ticket->createIdea(auth()->user());
 
         return redirect()->route('ideas.show', $idea);
     }

@@ -12,7 +12,7 @@ class TicketsIssueController extends Controller
         $this->authorize('create-issue', $ticket);
         $this->validateSubjectAndSummary($ticket);
         $this->validateIssueNotAlreadyCreated($ticket);
-        $ticket->createIssue($issueCreator, request('repository'));
+        $ticket->createIssue($issueCreator, request('repository'), auth()->user());
 
         return back();
     }

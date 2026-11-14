@@ -77,7 +77,7 @@ class TicketEventsTest extends TestCase
     public function creating_ticket_issue_creates_a_ticket_event(){
         $ticket = factory(Ticket::class)->create();
 
-        $ticket->createIssue( new FakeIssueCreator, 'fake/repo' );
+        $ticket->createIssue( new FakeIssueCreator, 'fake/repo', $this->agent );
 
         $this->assertCount(1, $ticket->fresh()->events);
         tap($ticket->fresh()->events->first(), function($event){

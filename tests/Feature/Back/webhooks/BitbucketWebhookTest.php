@@ -35,7 +35,7 @@ class BitbucketWebhookTest extends TestCase
 
         $this->actingAs(factory(Admin::class)->create());
         $ticket = factory(Ticket::class)->create();
-        $ticket->createIssue(new FakeIssueCreator(929), "revo-pos/revo-app");
+        $ticket->createIssue(new FakeIssueCreator(929), "revo-pos/revo-app", auth()->user());
         $this->assertCount(1, $ticket->fresh()->commentsAndNotes);
 
         $response = $this->post('webhook/bitbucket', $payload);
@@ -52,7 +52,7 @@ class BitbucketWebhookTest extends TestCase
 
           $this->actingAs(factory(Admin::class)->create());
           $ticket = factory(Ticket::class)->create();
-          $ticket->createIssue(new FakeIssueCreator(929), "revo-pos/revo-app");
+          $ticket->createIssue(new FakeIssueCreator(929), "revo-pos/revo-app", auth()->user());
           $this->assertCount(1, $ticket->fresh()->commentsAndNotes);
 
           $response = $this->post('webhook/bitbucket', $payload);
@@ -101,7 +101,7 @@ class BitbucketWebhookTest extends TestCase
                 $payload = file_get_contents(base_path() . "/tests/Feature/Back/webhooks/null_content_webhook_payload.json");
                 $this->actingAs(factory(Admin::class)->create());
                 $ticket = factory(Ticket::class)->create();
-                $ticket->createIssue(new FakeIssueCreator(513), "revo-pos/revo-retail");
+                $ticket->createIssue(new FakeIssueCreator(513), "revo-pos/revo-retail", auth()->user());
                 $this->assertCount(1, $ticket->fresh()->commentsAndNotes);
 
                 $response = $this->call('POST','webhook/bitbucket', [], [], [], ["HTTP_Content-Type" => "application/json"], $payload);
