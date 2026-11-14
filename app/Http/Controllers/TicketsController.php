@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreTicketRequest;
+use App\Http\Requests\UpdateTicketRequest;
 use App\Ticket;
 use BadChoice\Thrust\Controllers\ThrustController;
 
@@ -24,14 +26,8 @@ class TicketsController extends Controller
         return view('tickets.create');
     }
 
-    public function store()
+    public function store(StoreTicketRequest $request)
     {
-        $this->validate(request(), [
-            'requester' => 'required|array',
-            'title'     => 'required|min:3',
-            'body'      => 'required',
-            'team_id'   => 'nullable|exists:teams,id',
-        ]);
         $ticket = Ticket::createAndNotify(request('requester'), request('title'), request('body'), request('tags'));
         $ticket->updateStatus(request('status'));
 
@@ -49,16 +45,8 @@ class TicketsController extends Controller
         return back();
     }
 
-    public function update(Ticket $ticket)
+    public function update(UpdateTicketRequest $request, Ticket $ticket)
     {
-        $this->validate(request(), [
-            'requester' => 'required|array',
-            'priority'  => 'required|integer',
-            'type'      => 'integer',
-            //'subject'   => 'string|nullable',
-            //'summary'   => 'string'
-            //'title'      => 'required|min:3',
-        ]);
         $ticket->updateWith(request('requester'), request('priority'), request('type'))
                 ->updateSummary(request('subject'), request('summary'));
 

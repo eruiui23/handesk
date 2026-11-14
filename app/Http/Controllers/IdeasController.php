@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Idea;
-use App\Rules\ValidRepository;
+use App\Http\Requests\IdeaRequest;
+use App\Http\Requests\StoreIdeaRequest;
 
 class IdeasController extends Controller
 {
@@ -35,16 +36,8 @@ class IdeasController extends Controller
         return view('ideas.create');
     }
 
-    public function update(Idea $idea)
+    public function update(IdeaRequest $request, Idea $idea)
     {
-        $this->validate(request(), [
-            'title'              => 'required|min:3',
-            'body'               => 'required',
-            'repository'         => new ValidRepository,
-            'development_effort' => 'integer|max:10|min:0',
-            'sales_impact'       => 'integer|max:10|min:0',
-            'current_impact'     => 'integer|max:10|min:0',
-        ]);
         $idea->update([
             'title'              => request('title'),
             'body'               => request('body'),
@@ -59,17 +52,8 @@ class IdeasController extends Controller
         return redirect()->route('ideas.index');
     }
 
-    public function store()
+    public function store(StoreIdeaRequest $request)
     {
-        $this->validate(request(), [
-            'requester'          => 'required|array',
-            'title'              => 'required|min:3',
-            'body'               => 'required',
-            'repository'         => new ValidRepository,
-            'development_effort' => 'integer|max:10|min:0',
-            'sales_impact'       => 'integer|max:10|min:0',
-            'current_impact'     => 'integer|max:10|min:0',
-        ]);
         $idea = Idea::createAndNotify(request('requester'), request('title'), request('body'), request('repository'), request('tags'));
         $idea->update([
             'development_effort' => request('development_effort'),
