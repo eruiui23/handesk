@@ -8,4 +8,9 @@ use Illuminate\Notifications\Notification;
 abstract class BaseNotification extends Notification
 {
     use Queueable;
+
+    public function toArray($notifiable)
+    {
+        return [];
+    }
 }

@@ -62,18 +62,4 @@ class IdeaCreated extends BaseNotification implements ShouldQueue
         return (new BaseTicketSlackMessage($this->idea, $notifiable))
                 ->content(__('notification.newIdeaCreated'));
     }
-
-    /**
-     * Get the array representation of the notification.
-     *
-     * @param  mixed  $notifiable
-     *
-     * @return array
-     */
-    public function toArray($notifiable)
-    {
-        return [
-            //
-        ];
-    }
 }

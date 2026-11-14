@@ -33,11 +33,4 @@ class RateTicket extends BaseNotification
                 ]
             );
     }
-
-    public function toArray($notifiable)
-    {
-        return [
-            //
-        ];
-    }
 }

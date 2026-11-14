@@ -60,18 +60,4 @@ class TicketAssigned extends BaseNotification implements ShouldQueue
         return (new BaseTicketSlackMessage($this->ticket, $notifiable))
                 ->content(__('notification.ticketAssigned'));
     }
-
-    /**
-     * Get the array representation of the notification.
-     *
-     * @param  mixed  $notifiable
-     *
-     * @return array
-     */
-    public function toArray($notifiable)
-    {
-        return [
-            //
-        ];
-    }
 }

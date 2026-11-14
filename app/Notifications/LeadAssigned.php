@@ -38,18 +38,4 @@ class LeadAssigned extends BaseNotification implements ShouldQueue
                         'lead'  => $this->lead,
                     ]);
     }
-
-    /**
-     * Get the array representation of the notification.
-     *
-     * @param  mixed  $notifiable
-     *
-     * @return array
-     */
-    public function toArray($notifiable)
-    {
-        return [
-            //
-        ];
-    }
 }
