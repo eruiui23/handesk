@@ -6,19 +6,14 @@ use Illuminate\Notifications\Messages\MailMessage;
 
 class RateTicket extends BaseNotification
 {
+    protected $checksShouldBeNotified = true;
+    protected $usesSlack = false;
+
     public $ticket;
 
     public function __construct($ticket)
     {
         $this->ticket = $ticket;
-    }
-
-    public function via($notifiable)
-    {
-        if (method_exists($notifiable, 'shouldBeNotified') && !$notifiable->shouldBeNotified() ){
-            return [];
-        }
-        return ['mail'];
     }
 
     public function toMail($notifiable)

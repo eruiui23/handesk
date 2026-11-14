@@ -7,19 +7,14 @@ use Illuminate\Notifications\Messages\MailMessage;
 
 class LeadAssigned extends BaseNotification implements ShouldQueue
 {
+    protected $settingsFlag = 'lead_assigned_notification';
+    protected $usesSlack = false;
+
     public $lead;
 
     public function __construct($lead)
     {
         $this->lead = $lead;
-    }
-
-    public function via($notifiable)
-    {
-        if (isset($notifiable->settings) && $notifiable->settings->lead_assigned_notification == false) {
-            return [];
-        }
-        return ['mail'];
     }
 
     /**

@@ -7,27 +7,13 @@ use Illuminate\Notifications\Messages\MailMessage;
 
 class TicketEscalated extends BaseNotification implements ShouldQueue
 {
+    protected $settingsFlag = 'escalated_ticket_notification';
+
     public $ticket;
 
     public function __construct($ticket)
     {
         $this->ticket = $ticket;
-    }
-
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @param  mixed  $notifiable
-     *
-     * @return array
-     */
-    public function via($notifiable)
-    {
-        if (isset($notifiable->settings) && $notifiable->settings->escalated_ticket_notification == false) {
-            return [];
-        }
-
-        return (method_exists($notifiable, 'routeNotificationForSlack') && $notifiable->routeNotificationForSlack() != null) ? ['slack'] : ['mail'];
     }
 
     /**

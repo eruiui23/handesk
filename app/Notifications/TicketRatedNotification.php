@@ -6,20 +6,13 @@ use Illuminate\Notifications\Messages\MailMessage;
 
 class TicketRatedNotification extends BaseNotification
 {
+    protected $settingsFlag = 'ticket_rated_notification';
+
     public $ticket;
 
     public function __construct($ticket)
     {
         $this->ticket = $ticket;
-    }
-
-    public function via($notifiable)
-    {
-        if (isset($notifiable->settings) && $notifiable->settings->ticket_rated_notification == false) {
-            return [];
-        }
-
-        return (method_exists($notifiable, 'routeNotificationForSlack') && $notifiable->routeNotificationForSlack() != null) ? ['slack'] : ['mail'];
     }
 
     /**

@@ -7,27 +7,13 @@ use Illuminate\Notifications\Messages\MailMessage;
 
 class LeadCreated extends BaseNotification implements ShouldQueue
 {
+    protected $settingsFlag = 'new_lead_notification';
+
     public $lead;
 
     public function __construct($lead)
     {
         $this->lead = $lead;
-    }
-
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @param  mixed  $notifiable
-     *
-     * @return array
-     */
-    public function via($notifiable)
-    {
-        if (isset($notifiable->settings) && $notifiable->settings->new_lead_notification == false) {
-            return [];
-        }
-
-        return (method_exists($notifiable, 'routeNotificationForSlack') && $notifiable->routeNotificationForSlack() != null) ? ['slack'] : ['mail'];
     }
 
     /**

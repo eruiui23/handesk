@@ -9,6 +9,8 @@ use Illuminate\Notifications\Messages\MailMessage;
 
 class CommentMention extends BaseNotification implements ShouldQueue
 {
+    protected $settingsFlag = 'mention_notification';
+
     public $ticket;
     public $comment;
 
@@ -16,22 +18,6 @@ class CommentMention extends BaseNotification implements ShouldQueue
     {
         $this->ticket  = $ticket;
         $this->comment = $comment;
-    }
-
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @param  mixed  $notifiable
-     *
-     * @return array
-     */
-    public function via($notifiable)
-    {
-        if (isset($notifiable->settings) && $notifiable->settings->mention_notification == false) {
-            return [];
-        }
-
-        return (method_exists($notifiable, 'routeNotificationForSlack') && $notifiable->routeNotificationForSlack() != null) ? ['slack'] : ['mail'];
     }
 
     /**

@@ -7,29 +7,14 @@ use Illuminate\Notifications\Messages\MailMessage;
 
 class IdeaCreated extends BaseNotification implements ShouldQueue
 {
+    protected $settingsFlag = 'new_idea_notification';
+    protected $checksShouldBeNotified = true;
+
     public $idea;
 
     public function __construct($idea)
     {
         $this->idea = $idea;
-    }
-
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @param  mixed  $notifiable
-     *
-     * @return array
-     */
-    public function via($notifiable)
-    {
-        if (isset($notifiable->settings) && $notifiable->settings->new_idea_notification == false) {
-            return [];
-        }
-        if (method_exists($notifiable, 'shouldBeNotified') && !$notifiable->shouldBeNotified() ){
-            return [];
-        }
-        return (method_exists($notifiable, 'routeNotificationForSlack') && $notifiable->routeNotificationForSlack() != null) ? ['slack'] : ['mail'];
     }
 
     /**
