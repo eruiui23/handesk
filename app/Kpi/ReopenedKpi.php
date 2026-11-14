@@ -19,7 +19,7 @@ class ReopenedKpi extends Kpi
         if ($previousStatus == Ticket::STATUS_CLOSED && $ticket->status < Ticket::STATUS_SOLVED) {
             return -1;
         }
-        if ($previousStatus < Ticket::STATUS_SOLVED && Ticket::STATUS_SOLVED) {
+        if ($previousStatus < Ticket::STATUS_SOLVED && $ticket->status == Ticket::STATUS_SOLVED) {
             return 1;
         }
 

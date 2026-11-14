@@ -151,7 +151,7 @@ class KpisTest extends TestCase
         $ticket1->addComment($user, "A requester comment",  Ticket::STATUS_OPEN);
         $ticket2->addComment($user, "A requester comment",  Ticket::STATUS_SOLVED);
 
-        $this->assertEquals(1/2, (new ReopenedKpi)->forUser($user) );
+        $this->assertEquals(1/3, (new ReopenedKpi)->forUser($user) );
     }
 //- Reopened ratio
 //- Satisfaction ratio
