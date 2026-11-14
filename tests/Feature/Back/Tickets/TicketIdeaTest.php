@@ -30,7 +30,7 @@ class TicketIdeaTest extends TestCase
         $this->assertEquals(Ticket::STATUS_SOLVED, $ticket->fresh()->status);
         $this->assertEquals(1, $ticket->fresh()->commentsAndNotes->count() );
         $this->assertStringContainsString("Notification | Ideas bucket", $ticket->fresh()->commentsAndNotes->first()->body);
-        $this->assertStringContainsString("Idea created #1", $ticket->fresh()->events->first()->body);
+        $this->assertContains("Idea created #1", $ticket->fresh()->events->pluck('body'));
         $this->assertEquals(1, Idea::count());
         $this->assertEquals(Idea::first()->title, $ticket->title);
         $this->assertEquals(Idea::first()->body, $ticket->body);
