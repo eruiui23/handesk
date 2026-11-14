@@ -192,10 +192,20 @@ class Ticket extends BaseModelWithUuid
         $previousStatus = $this->updateStatusFromComment($user, $newStatus);
         $this->associateUserIfNecessary($user);
 
-        if (! $body || ($user && $body === $user->settings->tickets_signature)) {
+        if ($this->isEmptyComment($user, $body)) {
             return null;
         }
 
+        return $this->createPublicComment($user, $body, $newStatus, $previousStatus);
+    }
+
+    private function isEmptyComment($user, $body)
+    {
+        return ! $body || ($user && $body === $user->settings->tickets_signature);
+    }
+
+    private function createPublicComment($user, $body, $newStatus, $previousStatus)
+    {
         $comment = $this->comments()->create([
             'body'       => $body,
             'user_id'    => $user ? $user->id : null,
