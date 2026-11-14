@@ -10,10 +10,10 @@ class TicketsRepository
     public function escalated()
     {
         if (auth()->user()->assistant) {
-            return Ticket::whereLevel(1)->where('status', '<', Ticket::STATUS_SOLVED);
+            return Ticket::whereLevel(Ticket::LEVEL_ESCALATED)->where('status', '<', Ticket::STATUS_SOLVED);
         }
 
-        return Ticket::whereStatus(100);
+        return Ticket::whereRaw('0 = 1'); // only assistants see escalated tickets
     }
 
     public function assignedToMe()

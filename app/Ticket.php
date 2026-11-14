@@ -34,6 +34,9 @@ class Ticket extends BaseModelWithUuid
     const PRIORITY_HIGH      = 3;
     const PRIORITY_BLOCKER   = 4;
 
+    const LEVEL_NORMAL    = 0;
+    const LEVEL_ESCALATED = 1;
+
     public static function createAndNotify($requester, $title, $body, $tags)
     {
         $requester = Requester::findOrCreate($requester['name'] ?? 'Unknown', $requester['email'] ?? null);
@@ -233,7 +236,7 @@ class Ticket extends BaseModelWithUuid
     public function setLevel($level)
     {
         $this->update(['level' => $level]);
-        if ($level == 1) {
+        if ($level == static::LEVEL_ESCALATED) {
             TicketEvent::make($this, 'Escalated');
 
             return Assistant::notifyAll(new TicketEscalated($this));
@@ -243,7 +246,7 @@ class Ticket extends BaseModelWithUuid
 
     public function isEscalated()
     {
-        return $this->level == 1;
+        return $this->level == static::LEVEL_ESCALATED;
     }
 
     public function hasBeenReplied()
