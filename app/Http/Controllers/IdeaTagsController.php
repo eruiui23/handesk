@@ -4,19 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Idea;
 
-class IdeaTagsController extends Controller
+class IdeaTagsController extends TagsController
 {
     public function store(Idea $idea)
     {
-        $idea->attachTags([request('tag')]);
-
-        return response()->json();
+        return $this->attachTag($idea);
     }
 
     public function destroy(Idea $idea, $tag)
     {
-        $idea->detachTag($tag);
-
-        return response()->json();
+        return $this->detachTag($idea, $tag);
     }
 }

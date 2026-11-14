@@ -4,19 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Lead;
 
-class LeadTagsController extends Controller
+class LeadTagsController extends TagsController
 {
     public function store(Lead $lead)
     {
-        $lead->attachTags([request('tag')]);
-
-        return response()->json();
+        return $this->attachTag($lead);
     }
 
     public function destroy(Lead $lead, $tag)
     {
-        $lead->detachTag($tag);
-
-        return response()->json();
+        return $this->detachTag($lead, $tag);
     }
 }

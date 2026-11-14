@@ -4,19 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Ticket;
 
-class TicketsTagsController extends Controller
+class TicketsTagsController extends TagsController
 {
     public function store(Ticket $ticket)
     {
-        $ticket->attachTags([request('tag')]);
-
-        return response()->json();
+        return $this->attachTag($ticket);
     }
 
     public function destroy(Ticket $ticket, $tag)
     {
-        $ticket->detachTag($tag);
-
-        return response()->json();
+        return $this->detachTag($ticket, $tag);
     }
 }
