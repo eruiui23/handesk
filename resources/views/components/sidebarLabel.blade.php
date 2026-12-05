@@ -1,3 +1,3 @@
 @if($count > 0)
-    <span class="label">{{ $count }}              </span>
+    <span class="label hd-badge">{{ $count }}</span>
 @endif

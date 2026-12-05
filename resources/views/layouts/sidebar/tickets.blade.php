@@ -1,4 +1,4 @@
-<h4> @icon(inbox) {{ trans_choice('ticket.ticket', 2) }}</h4>
+<h4>@icon(inbox) <span class="hd-section-text">{{ trans_choice('ticket.ticket', 2) }}</span></h4>
 <ul>
     @php ( $repository = new App\Repositories\TicketsRepository )
     @if( auth()->user()->assistant )
@@ -10,6 +10,6 @@
     @include('components.sidebarItem', ["url" => route('tickets.index') . "?recent=true",       "title" => __('ticket.recent'),     "count" => $repository->recentlyUpdated()   ->count()])
     @include('components.sidebarItem', ["url" => route('tickets.index') . "?solved=true",       "title" => __('ticket.solved')])
     @include('components.sidebarItem', ["url" => route('tickets.index') . "?closed=true",       "title" => __('ticket.closed')])
-    @include('components.sidebarItem', ["url" => route('tickets.index') . "?rated=true",       "title" => __('ticket.rated')])
-    @include('components.sidebarItem', ["url" => route('requesters.index') ,                    "title" => trans_choice('ticket.requester', 2)])
+    @include('components.sidebarItem', ["url" => route('tickets.index') . "?rated=true",        "title" => __('ticket.rated')])
+    @include('components.sidebarItem', ["url" => route('requesters.index'),                     "title" => trans_choice('ticket.requester', 2)])
 </ul>
