@@ -590,6 +590,39 @@ body.sidebar-open-mobile .hd-sidebar-backdrop {
   color: var(--text-primary);
 }
 
+/* Centered & aligned form layout (e.g. tickets/create) */
+.hd-content .hd-form-centered {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hd-content .hd-form-centered table {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  table-layout: fixed;
+}
+
+.hd-content .hd-form-centered table td:first-child {
+  width: 140px;
+  vertical-align: middle;
+}
+
+.hd-content .hd-form-centered table tr:last-child td {
+  border-bottom: none;
+}
+
+.hd-content .hd-form-centered .hd-form-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 /* Dark mode overrides for Thrust / Hurricane utility surfaces */
 [data-theme="dark"] .hd-content .card,
 [data-theme="dark"] .hd-content .panel,
