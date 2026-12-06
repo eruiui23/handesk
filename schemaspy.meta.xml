@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemaMeta xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="https://schemaspy.org/xsd/6/schemameta.xsd">
+    <comments>Handesk data model. Relationships are logical Eloquent associations because the database does not define foreign-key constraints.</comments>
+    <tables>
+        <table name="attachments" comments="Polymorphic attachments owned by comments, leads, lead status updates, or tickets.">
+            <column name="attachable_id" comments="Target ID selected by attachable_type.">
+                <foreignKey table="comments" column="id"/>
+                <foreignKey table="leads" column="id"/>
+                <foreignKey table="lead_status_updates" column="id"/>
+                <foreignKey table="tickets" column="id"/>
+            </column>
+        </table>
+        <table name="comments">
+            <column name="ticket_id"><foreignKey table="tickets" column="id"/></column>
+            <column name="user_id"><foreignKey table="users" column="id"/></column>
+        </table>
+        <table name="ideas">
+            <column name="requester_id"><foreignKey table="requesters" column="id"/></column>
+        </table>
+        <table name="kpis" comments="Daily KPI aggregates. relation_id targets a user or team according to type; TYPE_ALL rows have no target.">
+            <column name="relation_id" comments="Polymorphic target selected by type (user or team).">
+                <foreignKey table="users" column="id"/>
+                <foreignKey table="teams" column="id"/>
+            </column>
+        </table>
+        <table name="lead_status_updates">
+            <column name="lead_id"><foreignKey table="leads" column="id"/></column>
+            <column name="user_id"><foreignKey table="users" column="id"/></column>
+        </table>
+        <table name="leads">
+            <column name="team_id"><foreignKey table="teams" column="id"/></column>
+            <column name="user_id"><foreignKey table="users" column="id"/></column>
+        </table>
+        <table name="memberships">
+            <column name="user_id"><foreignKey table="users" column="id"/></column>
+            <column name="team_id"><foreignKey table="teams" column="id"/></column>
+        </table>
+        <table name="merged_tickets">
+            <column name="ticket_id"><foreignKey table="tickets" column="id"/></column>
+            <column name="merged_ticket_id"><foreignKey table="tickets" column="id"/></column>
+        </table>
+        <table name="settings">
+            <column name="default_team_id"><foreignKey table="teams" column="id"/></column>
+        </table>
+        <table name="taggables" comments="Polymorphic tag assignments for ideas, leads, and tickets.">
+            <column name="tag_id"><foreignKey table="tags" column="id"/></column>
+            <column name="taggable_id" comments="Target ID selected by taggable_type.">
+                <foreignKey table="ideas" column="id"/>
+                <foreignKey table="leads" column="id"/>
+                <foreignKey table="tickets" column="id"/>
+            </column>
+        </table>
+        <table name="tasks">
+            <column name="lead_id"><foreignKey table="leads" column="id"/></column>
+            <column name="user_id"><foreignKey table="users" column="id"/></column>
+        </table>
+        <table name="ticket_events">
+            <column name="ticket_id"><foreignKey table="tickets" column="id"/></column>
+            <column name="user_id"><foreignKey table="users" column="id"/></column>
+        </table>
+        <table name="tickets">
+            <column name="requester_id"><foreignKey table="requesters" column="id"/></column>
+            <column name="team_id"><foreignKey table="teams" column="id"/></column>
+            <column name="user_id"><foreignKey table="users" column="id"/></column>
+            <column name="ticket_type_id"><foreignKey table="ticket_types" column="id"/></column>
+        </table>
+        <table name="user_settings">
+            <column name="user_id"><foreignKey table="users" column="id"/></column>
+        </table>
+    </tables>
+</schemaMeta>
