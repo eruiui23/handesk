@@ -10,13 +10,27 @@
 
     <title>{{ config('app.name', 'Handesk') }}</title>
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
     <!-- Styles -->
     <link href="https://fonts.googleapis.com/css?family=Lato:300,500" rel="stylesheet">
     <link href="{{ asset('css/all.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    @stack('styles')
+
+    <script>
+        (function () {
+            var theme = localStorage.getItem('handesk-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
 </head>
 
-<body>
+<body class="@yield('body-class')">
     @yield('content')
+    @stack('scripts')
 </body>
 </html>
