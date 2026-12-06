@@ -797,3 +797,550 @@ body.sidebar-open-mobile .hd-sidebar-backdrop {
     max-width: 100% !important;
   }
 }
+
+
+/* ===========================
+   GLOBAL SELECT HEIGHT FIX
+   =========================== */
+.hd-content select {
+  height: auto !important;
+  min-height: 38px;
+  line-height: 1.4 !important;
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+
+/* ===========================
+   TICKET DETAIL (2-COLUMN WORKSPACE)
+   =========================== */
+.hd-ticket-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hd-ticket-header-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hd-ticket-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.hd-ticket-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.hd-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hd-inline-form {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hd-dropdown-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.hd-ticket-actions button,
+.hd-ticket-actions .button {
+  margin: 0 !important;
+  float: none !important;
+  font-size: 12.5px !important;
+  padding: 6px 12px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hd-escalated-banner {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  font-size: 12.5px;
+}
+
+.hd-ticket-title {
+  margin: 0 0 12px !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.hd-ticket-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hd-ticket-badges .label {
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hd-ticket-meta-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+.hd-edit-inline-btn {
+  margin-left: auto;
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  background: var(--bg-surface-hover) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  cursor: pointer;
+}
+
+.hd-edit-inline-btn:hover {
+  color: var(--text-primary) !important;
+}
+
+.hd-ticket-summary {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.hd-ticket-subject {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.hd-ticket-summary-text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+
+/* Inline edit card */
+.hd-ticket-edit-card {
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.hd-ticket-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hd-ticket-edit-grid .hd-span-2 {
+  grid-column: span 2;
+}
+
+.hd-ticket-edit-grid label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.hd-ticket-edit-grid input,
+.hd-ticket-edit-grid select,
+.hd-ticket-edit-grid textarea {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.hd-ticket-edit-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 2-Column Body Grid */
+.hd-ticket-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.hd-ticket-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* Composer Card */
+.hd-composer-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: visible;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.hd-composer-card.is-note-mode {
+  border-color: #f59e0b;
+  background-color: rgba(245, 158, 11, 0.04);
+}
+
+.hd-composer-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 16px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hd-composer-tab {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hd-composer-tab.active {
+  color: var(--accent) !important;
+  border-bottom-color: var(--accent) !important;
+}
+
+.hd-composer-tab.active.note-mode {
+  color: #d97706 !important;
+  border-bottom-color: #f59e0b !important;
+}
+
+.hd-composer-body {
+  padding: 14px 16px 8px;
+}
+
+.hd-composer-body textarea {
+  width: 100% !important;
+  min-height: 110px;
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 10px 12px !important;
+}
+
+.hd-composer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px 14px;
+}
+
+.hd-composer-attach .float-right {
+  float: none !important;
+}
+
+.hd-composer-attach .mt3 {
+  margin-top: 0 !important;
+  font-size: 13px !important;
+}
+
+.hd-composer-submit-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hd-composer-submit-group .hd-submit-btn {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  margin: 0 !important;
+}
+
+.hd-composer-submit-group .hd-caret-btn {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+  background-color: var(--accent) !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+/* Conversation Timeline & Message Cards */
+.hd-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hd-message-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hd-message-card.is-note {
+  background-color: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.hd-message-card.is-initial {
+  border-left: 3px solid var(--accent);
+}
+
+.hd-message-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.hd-message-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hd-message-author img.gravatar {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50%;
+}
+
+.hd-message-author-name {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hd-message-time {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.hd-msg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.hd-msg-badge.is-note {
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+
+[data-theme="dark"] .hd-msg-badge.is-note {
+  color: #fbbf24;
+}
+
+.hd-msg-badge.is-requester {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.hd-message-body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.hd-timeline-event {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.hd-timeline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--border-color);
+  border: 2px solid var(--text-muted);
+  flex-shrink: 0;
+}
+
+.hd-timeline-event-time {
+  color: var(--text-muted);
+}
+
+/* Right Sticky Sidebar */
+.hd-ticket-aside {
+  position: sticky;
+  top: calc(var(--topbar-h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hd-aside-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hd-aside-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.hd-requester-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hd-requester-box img.gravatar {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hd-requester-meta {
+  min-width: 0;
+}
+
+.hd-requester-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.hd-requester-email {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Style assignActions inside aside card cleanly without breaking leads/show */
+.hd-ticket-aside .description.actions.comment {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.hd-ticket-aside .description.actions.comment table {
+  width: 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.hd-ticket-aside .description.actions.comment tr {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.hd-ticket-aside .description.actions.comment td {
+  border: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hd-ticket-aside .description.actions.comment select,
+.hd-ticket-aside .description.actions.comment .tagsinput {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.hd-ticket-aside .description.actions.comment button {
+  width: 100%;
+  margin-top: 4px;
+  background-color: var(--accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 9px 14px !important;
+}
+
+.hd-ticket-aside .description.actions.comment button:hover {
+  background-color: var(--accent-hover) !important;
+}
+
+@media (max-width: 1024px) {
+  .hd-ticket-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hd-ticket-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .hd-ticket-header-card {
+    padding: 16px;
+  }
+
+  .hd-ticket-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hd-ticket-edit-grid .hd-span-2 {
+    grid-column: span 1;
+  }
+}
